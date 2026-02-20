@@ -1,0 +1,408 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} Login {% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'login.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="fullscreen-login-wrapper">
+  <!-- Background Shapes -->
+  <div class="login-bg-shape login-bg-shape-1"></div>
+  <div class="login-bg-shape login-bg-shape-2"></div>
+  <div class="login-bg-shape login-bg-shape-3"></div>
+
+  <!-- Top Navigation Bar -->
+  <nav class="login-navbar">
+    <div class="login-nav-content">
+      <div class="login-brand">
+        <svg width="35" height="35" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" fill="#9A2C47"/>
+          <path d="M20 10L24 18H16L20 10Z" fill="white"/>
+          <rect x="14" y="20" width="12" height="2" fill="white"/>
+          <circle cx="20" cy="28" r="3" fill="white"/>
+        </svg>
+        <span class="login-brand-name" style="font-size: 50px;font-weight: 700;">TalentVerse</span>
+      </div>
+      <div class="login-nav-links">
+        <a href="{% url 'home' %}">Home</a>
+        <a href="{% url 'home' %}">Job Seekers</a>
+        <a href="{% url 'home' %}">Employers</a>
+        <a href="{% url 'contact' %}">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="login-main-content">
+    <div class="login-content-wrapper">
+      <!-- Left Side - Welcome Message -->
+      <div class="login-welcome-section">
+        <h1 class="login-main-title">Welcome to TalentVerse</h1>
+        <p class="login-subtitle">Find your dream job and build your career with us</p>
+        <div class="login-stats">
+          <div class="stat-item">
+            <div class="stat-number">15,000+</div>
+            <div class="stat-label">Active Jobs</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">50,000+</div>
+            <div class="stat-label">Registered Members</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">2,500+</div>
+            <div class="stat-label">Companies</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side - Dual Form Card -->
+      <div class="login-form-card">
+        <!-- Tab Navigation -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login">Login</button>
+          <button class="auth-tab" data-tab="register">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <div class="auth-form-container active" id="login-form-container">
+          <div class="login-form-header">
+            <h2>Welcome Back</h2>
+            <p>Enter your credentials to access your account</p>
+          </div>
+
+          <span class="login-alerts">
+            {% include 'alerts.html' %}
+          </span>
+
+          <form method="post" action="{% url 'login' %}" class="login-form">
+            {% csrf_token %}
+            
+            <div class="login-input-group">
+              <label for="login-email" class="login-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                Email Address
+              </label>
+              <input 
+                type="email" 
+                id="login-email" 
+                name="email" 
+                placeholder="Enter your email address" 
+                class="login-input" 
+                required
+                autocomplete="email"
+              >
+            </div>
+
+            <div class="login-input-group">
+              <label for="login-password" class="login-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                Password
+              </label>
+              <div class="login-password-wrapper">
+                <input 
+                  type="password" 
+                  id="login-password" 
+                  name="password" 
+                  placeholder="Enter your password" 
+                  class="login-input" 
+                  required
+                  autocomplete="current-password"
+                >
+                <button type="button" class="login-password-toggle" onclick="togglePassword('login-password')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="login-form-options">
+              <label class="login-checkbox">
+                <input type="checkbox" name="remember">
+                <span>Remember me</span>
+              </label>
+              <a href="{% url 'reset_password_via_email' %}" class="login-forgot-link">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="login-submit-btn">
+              Login
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </form>
+
+          <div class="login-divider">
+            <span>or</span>
+          </div>
+
+          <div class="login-social-buttons">
+            <a href="{% url 'social_auth' provider='google' %}" class="login-social-btn google-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+              Continue with Google
+            </a>
+            <a href="{% url 'social_auth' provider='linkedin' %}" class="login-social-btn linkedin-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" fill="#0077B5"/>
+              </svg>
+              Continue with LinkedIn
+            </a>
+          </div>
+        </div>
+
+        <!-- Register Form -->
+        <div class="auth-form-container" id="register-form-container">
+          <div class="login-form-header">
+            <h2>Create Your Account</h2>
+            <p>Join us and start your career journey</p>
+          </div>
+
+          <span class="login-alerts">
+            {% include 'alerts.html' %}
+          </span>
+
+          <form method="post" action="{% url 'register' %}" class="login-form">
+            {% csrf_token %}
+            
+            <div class="login-input-group">
+              <label for="register-email" class="login-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                Email Address
+              </label>
+              <input 
+                type="email" 
+                id="register-email" 
+                name="email" 
+                placeholder="Enter your email address" 
+                class="login-input" 
+                required
+                autocomplete="email"
+              >
+            </div>
+
+            <div class="login-input-group">
+              <label for="register-password" class="login-label">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                Password
+              </label>
+              <div class="login-password-wrapper">
+                <input 
+                  type="password" 
+                  id="register-password" 
+                  name="password" 
+                  placeholder="Create a password" 
+                  class="login-input" 
+                  required
+                  autocomplete="new-password"
+                >
+                <button type="button" class="login-password-toggle" onclick="togglePassword('register-password')">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="login-submit-btn">
+              Create Account
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </button>
+          </form>
+
+          <div class="login-divider">
+            <span>or</span>
+          </div>
+
+          <div class="login-social-buttons">
+            <a href="{% url 'social_auth' provider='google' %}" class="login-social-btn google-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+              Continue with Google
+            </a>
+            <a href="{% url 'social_auth' provider='linkedin' %}" class="login-social-btn linkedin-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" fill="#0077B5"/>
+              </svg>
+              Continue with LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Stats Bar -->
+  <div class="login-footer-stats">
+    <div class="footer-stat">
+      <span class="footer-stat-number">241,631</span>
+      <span class="footer-stat-label">Registered Members</span>
+    </div>
+    <div class="footer-stat">
+      <span class="footer-stat-number">457,412</span>
+      <span class="footer-stat-label">Jobs Found</span>
+    </div>
+    <div class="footer-stat">
+      <span class="footer-stat-number">847</span>
+      <span class="footer-stat-label">Awesome Companies</span>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Hide Scrollbar */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Auth Tabs Styles */
+.auth-tabs {
+  display: flex;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 15px 20px;
+  background: none;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.auth-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: transparent;
+  transition: background 0.3s ease;
+}
+
+.auth-tab.active {
+  color: #9A2C47;
+}
+
+.auth-tab.active::after {
+  background: #9A2C47;
+}
+
+.auth-tab:hover:not(.active) {
+  color: #333;
+}
+
+/* Auth Form Container */
+.auth-form-container {
+  display: none;
+}
+
+.auth-form-container.active {
+  display: block;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+
+<script>
+function togglePassword(inputId) {
+  const passwordInput = document.getElementById(inputId);
+  const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+  passwordInput.setAttribute('type', type);
+}
+
+// Tab switching functionality
+document.addEventListener('DOMContentLoaded', function() {
+  const tabs = document.querySelectorAll('.auth-tab');
+  const formContainers = document.querySelectorAll('.auth-form-container');
+  
+  // Check if we should show registration tab (e.g., after registration error)
+  const urlParams = new URLSearchParams(window.location.search);
+  const showRegister = urlParams.get('show') === 'register';
+  
+  if (showRegister) {
+    // Switch to register tab
+    tabs.forEach(function(t) {
+      t.classList.remove('active');
+    });
+    formContainers.forEach(function(c) {
+      c.classList.remove('active');
+    });
+    document.querySelector('[data-tab="register"]').classList.add('active');
+    document.getElementById('register-form-container').classList.add('active');
+  }
+  
+  tabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      const targetTab = this.getAttribute('data-tab');
+      
+      // Remove active class from all tabs and containers
+      tabs.forEach(function(t) {
+        t.classList.remove('active');
+      });
+      formContainers.forEach(function(c) {
+        c.classList.remove('active');
+      });
+      
+      // Add active class to clicked tab and corresponding container
+      this.classList.add('active');
+      document.getElementById(targetTab + '-form-container').classList.add('active');
+    });
+  });
+});
+</script>
+{% endblock %}

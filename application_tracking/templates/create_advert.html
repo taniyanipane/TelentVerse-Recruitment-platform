@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} New Advert {% endblock %}
+
+{% block extra_css %}
+<style>
+/* Hide Scrollbar */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html {
+  scrollbar-width: none;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+{% include 'header.html' %}
+
+<section class="detail-page">
+  <div class="detail-container container">
+    <div class="job-detail">
+      <h2>{{title}}</h2>
+      <form method="POST" enctype="multipart/form_data">
+        {% csrf_token %}
+        {{job_advert_form.as_p}}
+        <button type="submit" class="btn">{{btn_text}}</button>
+      </form>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

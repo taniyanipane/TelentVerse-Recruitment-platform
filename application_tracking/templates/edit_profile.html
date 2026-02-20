@@ -1,0 +1,858 @@
+{% extends 'base.html' %}
+
+{% block title %} Edit Profile {% endblock %}
+
+{% block extra_css %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* Hide Scrollbar */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html {
+  scrollbar-width: none;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f0f0;
+  min-height: 100vh;
+}
+
+/* Animated Background Shapes */
+.dashboard-bg-shape {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  animation: float 8s ease-in-out infinite;
+  z-index: 0;
+}
+
+.dashboard-bg-shape-1 {
+  width: 500px;
+  height: 500px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  top: -200px;
+  left: -200px;
+  animation-delay: 0s;
+}
+
+.dashboard-bg-shape-2 {
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  bottom: -150px;
+  right: -150px;
+  animation-delay: 2s;
+}
+
+.dashboard-bg-shape-3 {
+  width: 300px;
+  height: 300px;
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: 4s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(20px, -20px) scale(1.05);
+  }
+}
+
+.dashboard-background,
+.dashboard-overlay {
+  display: none;
+}
+
+.dashboard-wrapper {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+}
+
+.sidebar {
+  width: 260px;
+  background: rgba(255, 255, 255, 0.98);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-header {
+  padding: 25px;
+  border-bottom: 1px solid #eee;
+}
+
+.sidebar-logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #9A2C47;
+}
+
+.sidebar-logo span {
+  color: #C05063;
+}
+
+.nav-menu {
+  padding: 20px 0;
+  flex: 1;
+}
+
+.nav-item {
+  margin: 5px 15px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 14px 20px;
+  color: #555;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  gap: 15px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: linear-gradient(135deg, rgba(154, 44, 71, 0.1) 0%, rgba(192, 80, 99, 0.1) 100%);
+  color: #9A2C47;
+}
+
+.nav-link i {
+  width: 22px;
+  text-align: center;
+  color: #9A2C47;
+  font-size: 18px;
+}
+
+.main-content {
+  flex: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background: rgba(255, 255, 255, 0.98);
+  padding: 20px 35px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.user-name {
+  color: #555;
+  font-weight: 500;
+}
+
+.user-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #9A2C47 0%, #C05063 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.content-area {
+  padding: 35px;
+  flex: 1;
+}
+
+.edit-container {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+/* Professional Edit Card */
+.edit-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 45px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.edit-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #9A2C47, #C05063, #667eea, #764ba2);
+}
+
+.edit-header {
+  text-align: center;
+  margin-bottom: 35px;
+  position: relative;
+}
+
+.edit-avatar-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.edit-avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #9A2C47 0%, #C05063 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 42px;
+  font-weight: bold;
+  box-shadow: 0 8px 25px rgba(154, 44, 71, 0.35);
+  border: 4px solid #fff;
+  transition: transform 0.3s ease;
+}
+
+.edit-avatar:hover {
+  transform: scale(1.05);
+}
+
+.edit-avatar-upload {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #9A2C47 0%, #C05063 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(154, 44, 71, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.edit-avatar-upload:hover {
+  transform: scale(1.1);
+}
+
+.edit-header h2 {
+  font-size: 26px;
+  color: #2c3e50;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.edit-header p {
+  color: #7f8c8d;
+  font-size: 15px;
+}
+
+/* Form Styling */
+.form-section {
+  margin-bottom: 30px;
+}
+
+.form-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #9A2C47;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.form-section-title i {
+  font-size: 16px;
+}
+
+.form-group {
+  margin-bottom: 22px;
+  position: relative;
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-label i {
+  color: #9A2C47;
+  width: 18px;
+  font-size: 14px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 16px 18px;
+  border: 2px solid #e8e8e8;
+  border-radius: 14px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  background: #fafafa;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #9A2C47;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(154, 44, 71, 0.08);
+}
+
+.form-control::placeholder {
+  color: #bbb;
+}
+
+.form-control:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.input-icon-wrapper {
+  position: relative;
+}
+
+.input-icon-wrapper .form-control {
+  padding-left: 50px;
+}
+
+.input-icon-wrapper .input-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9A2C47;
+  font-size: 16px;
+}
+
+/* Success/Error States */
+.form-control.is-valid {
+  border-color: #2ecc71;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%232ecc71' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 20px;
+}
+
+.form-control.is-invalid {
+  border-color: #e74c3c;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23e74c3c' viewBox='0 0 24 24'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 20px;
+}
+
+.invalid-feedback {
+  color: #e74c3c;
+  font-size: 12px;
+  margin-top: 6px;
+  padding-left: 5px;
+}
+
+/* Buttons */
+.btn-save {
+  width: 100%;
+  padding: 18px 28px;
+  background: linear-gradient(135deg, #9A2C47 0%, #C05063 100%);
+  border: none;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 15px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.btn-save:hover {
+  background: linear-gradient(135deg, #7A2237 0%, #A04053 100%);
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(154, 44, 71, 0.4);
+}
+
+.btn-save:active {
+  transform: translateY(-1px);
+}
+
+.btn-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px 28px;
+  background: #fff;
+  border: 2px solid #e0e0e0;
+  border-radius: 14px;
+  color: #555;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-cancel:hover {
+  background: #f8f9fa;
+  border-color: #ddd;
+  color: #555;
+  transform: translateY(-2px);
+}
+
+.button-group {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+  padding-top: 25px;
+  border-top: 1px solid #eee;
+}
+
+.button-group .btn-save {
+  flex: 2;
+  margin-top: 0;
+}
+
+.button-group .btn-cancel {
+  flex: 1;
+  margin-top: 0;
+}
+
+/* Info Note */
+.info-note {
+  background: linear-gradient(135deg, rgba(154, 44, 71, 0.05) 0%, rgba(192, 80, 99, 0.05) 100%);
+  border: 1px solid rgba(154, 44, 71, 0.1);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.info-note i {
+  color: #9A2C47;
+  font-size: 18px;
+  margin-top: 2px;
+}
+
+.info-note p {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Logout Button */
+.logout-btn {
+  margin-top: auto;
+  padding: 20px 25px;
+  border-top: 1px solid #eee;
+}
+
+.logout-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e74c3c;
+  text-decoration: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.logout-link:hover {
+  background: #fdf2f2;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .sidebar {
+    width: 80px;
+  }
+  
+  .sidebar-header,
+  .nav-link span,
+  .logout-link span {
+    display: none;
+  }
+  
+  .nav-item {
+    margin: 5px 10px;
+  }
+  
+  .nav-link {
+    justify-content: center;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 576px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+  
+  .button-group {
+    flex-direction: column;
+  }
+  
+  .content-area {
+    padding: 20px;
+  }
+  
+  .edit-card {
+    padding: 30px 25px;
+  }
+  
+  .edit-header h2 {
+    font-size: 22px;
+  }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-bg-shape dashboard-bg-shape-1"></div>
+<div class="dashboard-bg-shape dashboard-bg-shape-2"></div>
+<div class="dashboard-bg-shape dashboard-bg-shape-3"></div>
+<div class="dashboard-wrapper">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">Talent<span>Verse</span></div>
+    </div>
+    
+    <nav class="nav-menu">
+      <div class="nav-item">
+        <a href="{% url 'user_dashboard' %}" class="nav-link">
+          <i class="fas fa-th-large"></i>
+          <span>Dashboard</span>
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="{% url 'user_profile' %}" class="nav-link active">
+          <i class="fas fa-user"></i>
+          <span>My Profile</span>
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="{% url 'my_applications' %}" class="nav-link">
+          <i class="fas fa-file-alt"></i>
+          <span>My Applications</span>
+        </a>
+      </div>
+      <div class="nav-item">
+        <a href="{% url 'home' %}" class="nav-link">
+          <i class="fas fa-search"></i>
+          <span>Find Jobs</span>
+        </a>
+      </div>
+    </nav>
+    
+    <div class="logout-btn">
+      <a href="{% url 'logout' %}" class="logout-link">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </a>
+    </div>
+  </aside>
+  
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Header -->
+    <header class="header">
+      <h1 class="header-title">Edit Profile</h1>
+      <div class="user-info">
+        <span class="user-name">{{ request.user.get_full_name|default:request.user.email }}</span>
+        <div class="user-avatar">
+          {{ request.user.email|make_list|first|upper }}
+        </div>
+      </div>
+    </header>
+    
+    <div class="content-area">
+      <div class="edit-container">
+        <div class="edit-card">
+          <!-- Profile Header -->
+          <div class="edit-header">
+            <div class="edit-avatar-wrapper">
+              <div class="edit-avatar">
+                {{ user.email|make_list|first|upper }}
+              </div>
+              <label class="edit-avatar-upload" title="Change Photo">
+                <i class="fas fa-camera"></i>
+                <input type="file" name="profile_photo" accept="image/*" style="display: none;">
+              </label>
+            </div>
+            <h2>Edit Profile</h2>
+            <p>Update your personal information</p>
+          </div>
+          
+          <!-- Info Note -->
+          <div class="info-note">
+            <i class="fas fa-info-circle"></i>
+            <p>Your email address and account type cannot be changed. Only your name and profile information can be updated.</p>
+          </div>
+          
+          <!-- Form -->
+          <form method="POST" id="editProfileForm">
+            {% csrf_token %}
+            
+            <!-- Personal Information Section -->
+            <div class="form-section">
+              <h4 class="form-section-title">
+                <i class="fas fa-user-circle"></i>
+                Personal Information
+              </h4>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">
+                    <i class="fas fa-user"></i>
+                    First Name
+                  </label>
+                  <div class="input-icon-wrapper">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" name="first_name" class="form-control" 
+                           placeholder="Enter your first name" value="{{ user.first_name|default:'' }}" required>
+                  </div>
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label">
+                    <i class="fas fa-user"></i>
+                    Last Name
+                  </label>
+                  <div class="input-icon-wrapper">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" name="last_name" class="form-control" 
+                           placeholder="Enter your last name" value="{{ user.last_name|default:'' }}" required>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">
+                  <i class="fas fa-phone"></i>
+                  Phone Number
+                </label>
+                <div class="input-icon-wrapper">
+                  <i class="fas fa-phone input-icon"></i>
+                  <input type="tel" name="phone" class="form-control" 
+                         placeholder="Enter your phone number" value="{{ user.phone|default:'' }}">
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">
+                  <i class="fas fa-map-marker-alt"></i>
+                  Location
+                </label>
+                <div class="input-icon-wrapper">
+                  <i class="fas fa-map-marker-alt input-icon"></i>
+                  <input type="text" name="location" class="form-control" 
+                         placeholder="City, Country" value="{{ user.location|default:'' }}">
+                </div>
+              </div>
+            </div>
+            
+            <!-- Account Information Section -->
+            <div class="form-section">
+              <h4 class="form-section-title">
+                <i class="fas fa-shield-alt"></i>
+                Account Information
+              </h4>
+              
+              <div class="form-group">
+                <label class="form-label">
+                  <i class="fas fa-envelope"></i>
+                  Email Address
+                </label>
+                <div class="input-icon-wrapper">
+                  <i class="fas fa-envelope input-icon"></i>
+                  <input type="email" class="form-control" 
+                         value="{{ user.email }}" disabled>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">
+                  <i class="fas fa-user-tag"></i>
+                  Account Type
+                </label>
+                <div class="input-icon-wrapper">
+                  <i class="fas fa-badge input-icon"></i>
+                  <input type="text" class="form-control" 
+                         value="{{ user.role|title }}" disabled>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Buttons -->
+            <div class="button-group">
+              <button type="submit" class="btn-save">
+                <i class="fas fa-save"></i>
+                Save Changes
+              </button>
+              <a href="{% url 'user_profile' %}" class="btn-cancel">
+                <i class="fas fa-times"></i>
+                Cancel
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+// Form validation and interactivity
+document.addEventListener('DOMContentLoaded', function() {
+  const form = document.getElementById('editProfileForm');
+  const inputs = form.querySelectorAll('.form-control');
+  
+  // Add validation on blur
+  inputs.forEach(input => {
+    input.addEventListener('blur', function() {
+      validateInput(this);
+    });
+    
+    input.addEventListener('input', function() {
+      // Remove invalid state while typing
+      this.classList.remove('is-invalid');
+    });
+  });
+  
+  function validateInput(input) {
+    if (input.required && !input.value.trim()) {
+      input.classList.add('is-invalid');
+      return false;
+    }
+    
+    if (input.type === 'email' && input.value) {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(input.value)) {
+        input.classList.add('is-invalid');
+        return false;
+      }
+    }
+    
+    input.classList.add('is-valid');
+    return true;
+  }
+  
+  // Form submission
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    let isValid = true;
+    inputs.forEach(input => {
+      if (!validateInput(input)) {
+        isValid = false;
+      }
+    });
+    
+    if (isValid) {
+      // Show loading state
+      const submitBtn = form.querySelector('.btn-save');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+      submitBtn.disabled = true;
+      
+      // Submit form
+      setTimeout(() => {
+        form.submit();
+      }, 500);
+    }
+  });
+  
+  // Profile photo preview
+  const photoInput = document.querySelector('input[type="file"][name="profile_photo"]');
+  if (photoInput) {
+    photoInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.querySelector('.edit-avatar').innerHTML = '<img src="' + e.target.result + '" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  }
+});
+</script>
+{% endblock %}

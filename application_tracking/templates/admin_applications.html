@@ -1,0 +1,558 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %} All Applications - Admin {% endblock %}
+
+{% block extra_css %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="{% static 'login.css' %}">
+<style>
+/* Hide Scrollbar */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html {
+  scrollbar-width: none;
+}
+
+/* Hide scrollbar for main-content */
+.main-content {
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.main-content::-webkit-scrollbar {
+  width: 0px;
+  display: none;
+}
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f0f0;
+    min-height: 100vh;
+  }
+  
+  .admin-dashboard-wrapper {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    background-color: #f0f0f0;
+  }
+  
+  .login-bg-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    animation: float 8s ease-in-out infinite;
+    z-index: 0;
+  }
+  
+  .login-bg-shape-1 {
+    width: 500px;
+    height: 500px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    top: -200px;
+    left: -200px;
+    animation-delay: 0s;
+  }
+  
+  .login-bg-shape-2 {
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    bottom: -150px;
+    right: -150px;
+    animation-delay: 2s;
+  }
+  
+  .login-bg-shape-3 {
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: 4s;
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(20px, -20px) scale(1.05);
+    }
+  }
+  
+  .dashboard-wrapper {
+    position: relative;
+    z-index: 5;
+    min-height: 100vh;
+    display: flex;
+  }
+  
+  .sidebar {
+    width: 280px;
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    flex-direction: column;
+    padding: 20px 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 0 12px 12px 0;
+  }
+  
+  .sidebar-header {
+    padding: 25px 25px;
+    border-bottom: 1px solid #eee;
+  }
+  
+  .sidebar-logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #9A2C47;
+  }
+  
+  .sidebar-logo span {
+    color: #C05063;
+  }
+  
+  .nav-menu {
+    padding: 20px 0;
+    flex: 1;
+  }
+  
+  .nav-item {
+    padding: 15px 25px;
+    display: flex;
+    align-items: center;
+    color: #555;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+  }
+  
+  .nav-item:hover, .nav-item.active {
+    background: rgba(154, 44, 71, 0.08);
+    color: #9A2C47;
+    border-left-color: #9A2C47;
+  }
+  
+  .nav-item i {
+    width: 25px;
+    margin-right: 12px;
+    font-size: 18px;
+  }
+  
+  .logout-btn {
+    margin-top: auto;
+    padding: 20px 25px;
+    border-top: 1px solid #eee;
+  }
+  
+  .logout-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #e74c3c;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+  }
+  
+  .logout-link:hover {
+    background: #f8d7da;
+    color: #c0392b;
+  }
+  
+  .main-content {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+  }
+  
+  .dashboard-header {
+    margin-bottom: 30px;
+  }
+  
+  .dashboard-header h1 {
+    color: #1a1a1a;
+    font-size: 32px;
+    font-weight: 600;
+  }
+  
+  .content-card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+  }
+  
+  .content-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  
+  .content-card-header h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+  }
+  
+  .search-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  
+  .search-input {
+    padding: 10px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    min-width: 200px;
+  }
+  
+  .search-input:focus {
+    outline: none;
+    border-color: #9A2C47;
+  }
+  
+  .filter-select {
+    padding: 10px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+  }
+  
+  .filter-select:focus {
+    outline: none;
+    border-color: #9A2C47;
+  }
+  
+  .btn-search {
+    background: linear-gradient(135deg, #9A2C47 0%, #C05063 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-search:hover {
+    background: linear-gradient(135deg, #7A2237 0%, #A04053 100%);
+    color: white;
+  }
+  
+  .table-custom {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  .table-custom th {
+    text-align: left;
+    padding: 15px;
+    color: #555;
+    font-weight: 600;
+    border-bottom: 2px solid #eee;
+  }
+  
+  .table-custom td {
+    padding: 15px;
+    border-bottom: 1px solid #f5f5f5;
+    color: #444;
+    vertical-align: middle;
+  }
+  
+  .table-custom tr:hover {
+    background: rgba(102, 126, 234, 0.03);
+  }
+  
+  .badge-applied {
+    background: rgba(102, 126, 234, 0.12);
+    color: #667eea;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  
+  .badge-interview {
+    background: rgba(39, 124, 67, 0.12);
+    color: #277C43;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  
+  .badge-rejected {
+    background: rgba(245, 87, 108, 0.12);
+    color: #f5576c;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  
+  .badge-pending {
+    background: rgba(201, 123, 23, 0.12);
+    color: #C97B17;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  
+  .action-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #9A2C47 0%, #C05063 100%);
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    margin-right: 5px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  .action-btn:hover {
+    background: linear-gradient(135deg, #7A2237 0%, #A04053 100%);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+  
+  .action-btn-view {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  
+  .action-btn-view:hover {
+    background: linear-gradient(135deg, #5a6fd6 0%, #6a4190 100%);
+  }
+  
+  .pagination {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  .pagination a, .pagination span {
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #9A2C47;
+    background: #f5f5f5;
+  }
+  
+  .pagination a:hover {
+    background: rgba(154, 44, 71, 0.1);
+  }
+  
+  .pagination .current {
+    background: linear-gradient(135deg, #9A2C47 0%, #C05063 100%);
+    color: white;
+  }
+  
+  .empty-state {
+    text-align: center;
+    padding: 50px 20px;
+    color: #999;
+  }
+  
+  .empty-state i {
+    font-size: 48px;
+    margin-bottom: 15px;
+    color: #ddd;
+  }
+  
+  .btn-back-dashboard {
+    background: linear-gradient(135deg, #9A2C47 0%, #C05063 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  
+  .btn-back-dashboard:hover {
+    background: linear-gradient(135deg, #7A2237 0%, #A04053 100%);
+    color: white;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="admin-dashboard-wrapper">
+  <!-- Background Shapes -->
+  <div class="login-bg-shape login-bg-shape-1"></div>
+  <div class="login-bg-shape login-bg-shape-2"></div>
+  <div class="login-bg-shape login-bg-shape-3"></div>
+
+  <div class="dashboard-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">Talent<span>Verse</span></div>
+      </div>
+      
+      <nav class="nav-menu">
+        <a href="{% url 'admin_dashboard' %}" class="nav-item">
+          <i class="fas fa-tachometer-alt"></i>
+          Dashboard
+        </a>
+        <a href="{% url 'manage_users' %}" class="nav-item">
+          <i class="fas fa-users"></i>
+          All Users
+        </a>
+        <a href="{% url 'manage_recruiters' %}" class="nav-item">
+          <i class="fas fa-user-tie"></i>
+          Manage Recruiters
+        </a>
+        <a href="{% url 'admin_applications' %}" class="nav-item active">
+          <i class="fas fa-file-alt"></i>
+          All Applications
+        </a>
+        <a href="{% url 'home' %}" class="nav-item">
+          <i class="fas fa-briefcase"></i>
+          View Jobs
+        </a>
+        <a href="{% url 'user_profile' %}" class="nav-item">
+          <i class="fas fa-user-circle"></i>
+          My Profile
+        </a>
+      </nav>
+      
+      <div class="logout-btn">
+        <a href="{% url 'logout' %}" class="logout-link">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+    
+    <main class="main-content">
+      <div class="dashboard-header">
+        <h1>All Applications</h1>
+      </div>
+      
+      <div class="content-card">
+        <div class="content-card-header">
+          <h2>Job Applications</h2>
+          <a href="{% url 'admin_dashboard' %}" class="btn-back-dashboard">Back to Dashboard</a>
+        </div>
+        
+        <form method="GET" class="search-form">
+          <input type="text" name="search" placeholder="Search by email, name, or job..." class="search-input" value="{{ request.GET.search|default:'' }}">
+          <select name="status" class="filter-select">
+            <option value="">All Status</option>
+            {% for value, label in status_choices %}
+            <option value="{{ value }}" {% if request.GET.status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+          <button type="submit" class="btn-search">
+            <i class="fas fa-search"></i> Search
+          </button>
+        </form>
+        
+        <table class="table-custom">
+          <thead>
+            <tr>
+              <th>Applicant</th>
+              <th>Email</th>
+              <th>Job Title</th>
+              <th>Company</th>
+              <th>Status</th>
+              <th>Applied Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for application in applications %}
+            <tr>
+              <td>{{ application.name }}</td>
+              <td>{{ application.email }}</td>
+              <td>{{ application.job_advert.title }}</td>
+              <td>{{ application.job_advert.company_name }}</td>
+              <td>
+                <span class="badge-{% if application.status == 'applied' %}applied{% elif application.status == 'interview' %}interview{% elif application.status == 'rejected' %}rejected{% else %}pending{% endif %}">
+                  {{ application.get_status_display }}
+                </span>
+              </td>
+              <td>{{ application.created_at|date:"M d, Y" }}</td>
+              <td>
+                <a href="{% url 'application_detail' application.id %}" class="action-btn action-btn-view">
+                  <i class="fas fa-eye"></i> View
+                </a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="7" class="empty-state">
+                <i class="fas fa-folder-open"></i>
+                <h4>No Applications Found</h4>
+                <p>Try adjusting your search or filter criteria.</p>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        
+        {% if applications.has_other_pages %}
+        <div class="pagination">
+          {% if applications.has_previous %}
+          <a href="?page={{ applications.previous_page_number }}&search={{ request.GET.search|default:'' }}&status={{ request.GET.status|default:'' }}">&laquo;</a>
+          {% endif %}
+          
+          {% for i in applications.paginator.page_range %}
+          {% if applications.number == i %}
+          <span class="current">{{ i }}</span>
+          {% else %}
+          <a href="?page={{ i }}&search={{ request.GET.search|default:'' }}&status={{ request.GET.status|default:'' }}">{{ i }}</a>
+          {% endif %}
+          {% endfor %}
+          
+          {% if applications.has_next %}
+          <a href="?page={{ applications.next_page_number }}&search={{ request.GET.search|default:'' }}&status={{ request.GET.status|default:'' }}">&raquo;</a>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div>
+    </main>
+  </div>
+</div>
+{% endblock %}
